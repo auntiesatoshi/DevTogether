@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevTogether</title>
+<meta name="description" content="DevTogether: meet developers who are better catches than the stereotype says.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, a little nerdy-funny; a real product, not a joke page
+   IDEA: a dating app that speaks git: a like is a pull request, a match is a merge
+   PICTURE: the working swipe deck of real dev photos, in the hero
+   COLOUR/TYPE: ink + white (night: editor black), love pink #ff4d7e, signal blue #3b6cff; Outfit + JetBrains Mono for code bits
+   LAYOUT: nav, hero with deck, myths band, quiz, how it works, matches, join form, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1016);--bg2:light-dark(#f3f4f8,#161923);--card:light-dark(#ffffff,#1b1f2b);--ink:light-dark(#14161f,#eef0f6);--mute:light-dark(#5b6172,#9aa1b4);--line:light-dark(#e3e5ec,#2a2f3e);--pink:#ff4d7e;--pinkSoft:light-dark(#ffe3ea,#3a1724);--blue:#3b6cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.06;text-wrap:balance;margin:0;font-weight:800}h2{font-size:clamp(32px,4.6vw,48px)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:.6em 0 0}
+.btn{font:inherit;font-weight:600;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.pk{background:var(--pink);border-color:var(--pink);color:#fff}.btn.gh{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo b{color:var(--pink)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:700px){.links a:not(.cta){display:none}}
+.links .cta{background:var(--pink);color:#fff}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 4 16a7 7 0 0 1 12-8 7 7 0 0 1 12 8z" fill="#ff4d7e"/><path d="m12 13-3 3 3 3M20 13l3 3-3 3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Dev<b>Together</b></a>
+  <div class="links"><a href="#devs">Meet the devs</a><a href="#quiz">Match quiz</a><a href="#how">How it works</a><a href="#matches">My matches</a><a class="cta" href="#join">Join</a></div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px)}.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chat{margin-top:30px;display:grid;gap:8px;max-width:420px}
+.chat .b{padding:10px 16px;border-radius:20px;font-weight:600;font-size:15px;max-width:85%;width:max-content;box-shadow:0 6px 16px -10px rgb(0 0 0/.3);opacity:0;animation:in .5s forwards}
+.chat .him{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.chat .her{background:var(--pink);color:#fff;justify-self:end;border-bottom-right-radius:6px;animation-delay:.6s}
+.chat .b:nth-child(3){animation-delay:1.2s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chat .b{opacity:1}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band" id="top" style="background:radial-gradient(1200px 500px at 85% 20%,var(--pinkSoft),transparent 60%)"><div class="wrap hero">
+  <div>
+    <h1>Date the people who <em>build the internet.</em></h1>
+    <p class="lead">Forget the hoodie-in-a-dark-room stereotype. DevTogether introduces you to developers who show up, follow through, and remember your birthday like it's a production deadline.</p>
+    <div class="ctas"><a class="btn pk" href="#devs">Start matching</a><a class="btn gh" href="#quiz">Take the match quiz</a></div>
+    <div class="chat" aria-label="Example chat with a dev">
+      <div class="b him">Good morning! Did you sleep well?</div>
+      <div class="b her">You text me at 8:00 every single day?</div>
+      <div class="b him">I set a reminder. You're important.</div>
+    </div>
+  </div>
+  <div id="devs" style="scroll-margin-top:90px">
+<style>
+.deck{position:relative;height:min(600px,82vh);max-width:420px;margin:0 auto}
+.cardd{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 60px -20px rgb(20 22 31/.35);touch-action:pan-y;user-select:none;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cardd.drag{transition:none;cursor:grabbing}
+.cardd img{width:100%;height:52%;object-fit:cover;object-position:center 70%;display:block;pointer-events:none}
+.cardd .info{padding:14px 20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pinkSoft);color:var(--pink);white-space:nowrap}
+.cardd .nm{font-size:26px;font-weight:800;display:flex;align-items:baseline;gap:10px}.cardd .nm span{font-size:18px;font-weight:600;color:var(--mute)}
+.cardd .role{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--blue);margin-top:2px}
+.cardd .bio{color:var(--mute);margin:.4em 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.stamp{position:absolute;top:24px;padding:6px 14px;border:4px solid;border-radius:10px;font-weight:800;font-size:24px;letter-spacing:.02em;opacity:0;transform:rotate(-12deg);background:rgb(255 255 255/.85)}
+.stamp.yes{left:20px;color:var(--pink);border-color:var(--pink)}.stamp.no{right:20px;color:#5b6172;border-color:#5b6172;transform:rotate(12deg)}
+.deckbtns{display:flex;justify-content:center;gap:18px;margin-top:20px}
+.round{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgb(0 0 0/.4)}
+.round:hover{transform:scale(1.06)}.round.like{border-color:var(--pink)}
+.round svg{width:28px;height:28px}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:26px;padding:24px;color:var(--mute)}
+.counter{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+    <div class="deck" id="deck"><div class="empty"><div><h3 style="color:var(--ink);font-size:24px">You've seen everyone</h3><p>New devs join every week. Check your matches or start again.</p><button class="btn gh" id="restart">Start again</button></div></div></div>
+    <div class="deckbtns"><button class="round" id="pass" aria-label="Pass"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="round like" id="like" aria-label="Send a pull request (like)"><svg viewBox="0 0 24 24"><path d="M12 21 3 12a5 5 0 0 1 9-6 5 5 0 0 1 9 6z" fill="#ff4d7e"/></svg></button></div>
+    <p class="counter">Drag right or tap the heart to send a <code>pull request</code>.</p>
+  </div>
+</div></header>
+
+<style>
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.myth{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.myth s{color:var(--mute);text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.myth p{margin:.5em 0 0;font-weight:600}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>The stereotype needs a patch.</h2>
+  <div class="myths">
+    <div class="myth"><s>"Devs never leave the house."</s><p>They leave the house. Mostly when the Wi-Fi drops, but also for you.</p></div>
+    <div class="myth"><s>"They only talk about code."</s><p>Ask about their weekend. You'll get a full changelog, with versions.</p></div>
+    <div class="myth"><s>"They forget everything."</s><p>Your anniversary goes in the calendar, with two reminders and a backup.</p></div>
+    <div class="myth"><s>"They can't fix real things."</s><p>Your printer, your Wi-Fi and your mum's phone are about to work again.</p></div>
+  </div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:8px}
+@media(max-width:820px){.quiz{grid-template-columns:1fr}}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:420px;display:flex;flex-direction:column}
+.prog{height:8px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:22px}.prog i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.qn{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--blue)}
+.qt{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:.3em 0 .8em}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.opt:hover{border-color:var(--pink);background:var(--pinkSoft)}
+.res h3{font-size:clamp(28px,3.4vw,38px);color:var(--pink)}
+.minis{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.mini{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600}
+.mini img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 70%}
+</style>
+<section class="band" id="quiz"><div class="wrap quiz">
+  <div>
+    <h2>Which kind of dev is your type?</h2>
+    <p class="lead">Six quick questions. We'll tell you whether you need a Frontend Romantic, a Backend Rock, a DevOps Adventurer or a Full-Stack Partner, and who on DevTogether fits.</p>
+  </div>
+  <div class="qbox" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{border-top:3px solid var(--pink);padding-top:16px}
+.step h3{font-size:22px;margin-bottom:.3em}.step p{margin:0;color:var(--mute)}
+.step code{color:var(--pink)}
+</style>
+<section class="band" id="how" style="background:var(--bg2)"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>1. Browse real devs</h3><p>Every profile is a real developer who signed up himself. No bots, no stock photos.</p></div>
+    <div class="step"><h3>2. Send a <code>pull request</code></h3><p>Like someone and add a short message. Make it more interesting than "hi".</p></div>
+    <div class="step"><h3>3. Wait for review</h3><p>He reviews it. Faster than his code reviews, we promise.</p></div>
+    <div class="step"><h3>4. It's a <code>merge</code></h3><p>When you both like each other, you can chat and plan a date. Deploy to production.</p></div>
+  </div>
+</div></section>
+
+<style>
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 70%}
+.mcard .b{padding:14px 16px;display:grid;gap:6px}
+.pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--pinkSoft);color:var(--pink);font-weight:700;width:max-content}
+.mcard .msg{color:var(--mute);font-size:15px;font-style:italic}
+.none{color:var(--mute);border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;margin-top:24px}
+</style>
+<section class="band" id="matches"><div class="wrap">
+  <h2>My pull requests</h2>
+  <p class="lead">The devs you've liked, and the message you sent each one.</p>
+  <div id="mlist"></div>
+</div></section>
+
+<style>
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.join{grid-template-columns:1fr}}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:14px}
+.f label{font-weight:600;display:grid;gap:6px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.f textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.seg input{min-height:0;width:18px;height:18px;accent-color:var(--pink)}
+.ok{background:var(--pinkSoft);border-radius:14px;padding:14px 16px;font-weight:600}
+</style>
+<section class="band" id="join" style="background:var(--bg2)"><div class="wrap join">
+  <div>
+    <h2>Join DevTogether</h2>
+    <p class="lead">Looking to meet a developer? Or you are one and you're ready to close your laptop for a dinner date? Create your profile.</p>
+  </div>
+  <form class="f" id="joinForm">
+    <div class="seg" role="radiogroup" aria-label="I am"><label><input type="radio" name="kind" value="match" checked> I want to meet a dev</label><label><input type="radio" name="kind" value="dev"> I'm a dev</label></div>
+    <label>First name<input name="name" required autocomplete="given-name"></label>
+    <label>Age<input name="age" type="number" min="18" max="99" required></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Tell us about yourself<textarea name="about" placeholder="Hobbies, favourite food, dream date..."></textarea></label>
+    <button class="btn pk" style="justify-self:start">Create my profile</button>
+    <div id="joinOk" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:36px;border-top:1px solid var(--line)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;color:var(--mute)">
+  <a class="logo" href="#top">Dev<b>Together</b></a>
+  <span>Made with love and too much coffee. Must be 18+ to use DevTogether.</span>
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgb(14 16 22/.7);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);color:var(--ink);border-radius:24px;max-width:440px;width:100%;padding:28px;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.mbox img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 70%;border:4px solid var(--pink)}
+.mbox h3{font-size:30px;margin:.4em 0 .2em}.mbox textarea{width:100%;font:inherit;font-size:16px;min-height:90px;border-radius:12px;border:2px solid var(--line);padding:10px 12px;background:var(--bg);color:var(--ink);margin:12px 0}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ideas button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 10px;cursor:pointer}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox">
+  <img id="mImg" alt=""><h3 id="mTitle">Pull request opened</h3><p class="lead" style="margin:0 auto" id="mSub"></p>
+  <textarea id="mMsg" placeholder="Write a message he'll actually want to reply to..."></textarea>
+  <div class="ideas" id="ideas"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn gh" id="mSkip">Send without message</button><button class="btn pk" id="mSend">Send</button></div>
+</div></div>
+
+<script>
+{
+/* ================================================================
+   DEV PROFILES. Fill these in with each dev's own words.
+   type: "frontend" | "backend" | "devops" | "fullstack" (used by the quiz)
+   ================================================================ */
+const DEVS=[
+  {id:'dev1',photo:'images/dev1.jpg',name:'Dev 1',age:null,role:'Quant Trading Dev',type:'backend',
+   bio:"Builds trading algorithms that react in microseconds. Replies to your texts in 3 to 5 business days. Has a backtested strategy for everything except dating.",
+   tags:['Latency: 0.3 ms','Reply time: 3 days','Hedges all his feelings']},
+  {id:'dev2',photo:'images/dev2.jpg',name:'Dev 2',age:null,role:'Smart Contract Dev',type:'fullstack',
+   bio:"Writes code that can't be changed once it's deployed, so when he commits, he really commits. Will explain blockchain on the first date. And the second.",
+   tags:['Immutable','Gas fees on him','Will say "Web3" twice']},
+  {id:'dev3',photo:'images/dev3.jpg',name:'Dev 3',age:null,role:'Developer · GTA enthusiast',type:'devops',
+   bio:"Ships code by day, steals cars in Los Santos by night (virtually). Has never stopped at a red light in GTA, but will always walk you home safely.",
+   tags:['Los Santos local','Night owl','5-star wanted level']},
+  {id:'dev4',photo:'images/dev4.jpg',name:'Dev 4',age:null,role:'Smart Contract Dev · Poker player',type:'frontend',
+   bio:"Audits smart contracts by day, plays poker by night. Reads people better than he reads documentation. Perfect poker face, except when you text him.",
+   tags:['Poker face: unbeatable','Always calls your bluff','Splits bills to 8 decimals']}
+];
+const EMPTY_BIO="Bio coming soon. He'll write it right after this sprint.";
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* tiny storage layer: swap these two functions for a real backend later */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('dt_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('dt_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- swipe deck ---------- */
+const deck=$('#deck');let queue=[];
+function cardHTML(d){return`<img src="${esc(d.photo)}" alt="Photo of ${esc(d.name)}"><div class="info"><div class="nm">${esc(d.name)}${d.age?`<span>${esc(d.age)}</span>`:''}</div><div class="role">${esc(d.role)}</div><p class="bio">${esc(d.bio||EMPTY_BIO)}</p>${(d.tags||[]).length?`<div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div><div class="stamp yes">PULL REQUEST</div><div class="stamp no">NOPE</div>`}
+function build(){deck.querySelectorAll('.cardd').forEach(c=>c.remove());const seen=store.get('seen',[]);queue=DEVS.filter(d=>!seen.includes(d.id));
+  [...queue].reverse().forEach((d,i,arr)=>{const el=document.createElement('div');el.className='cardd';el.dataset.id=d.id;el.innerHTML=cardHTML(d);const depth=arr.length-1-i;el.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`;el.style.zIndex=10-depth;deck.append(el)});bindTop()}
+function top(){const cs=deck.querySelectorAll('.cardd');return cs[cs.length-1]}
+function bindTop(){const el=top();if(!el)return;let sx=0,dx=0,down=false;
+  el.onpointerdown=e=>{down=true;sx=e.clientX;dx=0;el.classList.add('drag');el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(!down)return;dx=e.clientX-sx;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.querySelector('.yes').style.opacity=Math.max(0,dx/120);el.querySelector('.no').style.opacity=Math.max(0,-dx/120)};
+  el.onpointerup=el.onpointercancel=()=>{if(!down)return;down=false;el.classList.remove('drag');if(dx>110)swipe(true);else if(dx<-110)swipe(false);else{el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}}}
+function swipe(like){const el=top();if(!el)return;const id=el.dataset.id;el.querySelector(like?'.yes':'.no').style.opacity=1;el.style.transform=`translateX(${like?600:-600}px) rotate(${like?30:-30}deg)`;
+  const seen=store.get('seen',[]);if(!seen.includes(id))seen.push(id);store.set('seen',seen);
+  setTimeout(()=>{el.remove();restack();bindTop();if(like)openModal(DEVS.find(d=>d.id===id))},300)}
+function restack(){const cs=[...deck.querySelectorAll('.cardd')];cs.forEach((c,i)=>{const depth=cs.length-1-i;c.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`})}
+$('#like').onclick=()=>swipe(true);$('#pass').onclick=()=>swipe(false);
+$('#restart').onclick=()=>{store.set('seen',[]);build()};
+addEventListener('keydown',e=>{if($('#modal').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')swipe(true);if(e.key==='ArrowLeft')swipe(false)});
+
+/* ---------- pull request modal ---------- */
+let cur=null;const IDEAS=["Tabs or spaces? Choose wisely.","Coffee this weekend? I'll let you pick the café.","What's the last thing you built that you're proud of?","I promise I'm more fun than a merge conflict."];
+$('#ideas').innerHTML=IDEAS.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+$('#ideas').onclick=e=>{if(e.target.tagName==='BUTTON')$('#mMsg').value=e.target.textContent};
+function openModal(d){cur=d;$('#mImg').src=d.photo;$('#mImg').alt='Photo of '+d.name;$('#mTitle').textContent='Pull request to '+d.name;$('#mSub').textContent='Add a message so you stand out in his inbox.';$('#mMsg').value='';$('#modal').classList.add('on');$('#mMsg').focus()}
+function save(msg){const m=store.get('likes',[]).filter(x=>x.id!==cur.id);m.unshift({id:cur.id,msg,at:Date.now()});store.set('likes',m);$('#modal').classList.remove('on');renderMatches()}
+$('#mSend').onclick=()=>save($('#mMsg').value.trim());$('#mSkip').onclick=()=>save('');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+
+/* ---------- matches ---------- */
+function renderMatches(){const L=store.get('likes',[]).map(l=>({...l,d:DEVS.find(d=>d.id===l.id)})).filter(l=>l.d);
+  $('#mlist').innerHTML=L.length?`<div class="mlist">${L.map(l=>`<div class="mcard"><img src="${esc(l.d.photo)}" alt="Photo of ${esc(l.d.name)}"><div class="b"><strong style="font-size:20px">${esc(l.d.name)}</strong><span class="pill">status: awaiting review</span>${l.msg?`<span class="msg">"${esc(l.msg)}"</span>`:''}<span style="color:var(--mute);font-size:13px">Sent ${esc(new Date(l.at).toLocaleDateString())}</span></div></div>`).join('')}</div>`
+  :`<div class="none">No pull requests yet. Head to <a href="#devs">Meet the devs</a> and swipe right on someone.</div>`}
+
+/* ---------- quiz ---------- */
+const TYPES={frontend:['The Frontend Romantic','He notices every pixel, including your new haircut. Expect thoughtful gifts and very good photos of you.'],
+ backend:['The Backend Rock','Not the loudest in the room, but everything in your life just works. 99.9% uptime on texting back.'],
+ devops:['The DevOps Adventurer','He automates the boring stuff so you two have more weekends for trips and spontaneous plans.'],
+ fullstack:['The Full-Stack Partner','A bit of everything: plans the date, cooks dinner, fixes the Wi-Fi, does the dishes.']};
+const Q=[["Your ideal Saturday?",[["Café hopping and taking photos","frontend"],["Board games or a movie at home","backend"],["Sunrise hike, then somewhere new","devops"],["A bit of everything","fullstack"]]],
+ ["Your love language?",[["Thoughtful little details","frontend"],["Always being there, no matter what","backend"],["Spontaneous adventures together","devops"],["Fixing whatever's broken without being asked","fullstack"]]],
+ ["Dark mode or light mode?",[["Light mode, I like things pretty","frontend"],["Dark mode, obviously","backend"],["Whatever the sun is doing","devops"],["Auto. I'm flexible.","fullstack"]]],
+ ["Your texting style?",[["Lots of photos and stickers","frontend"],["Long, thoughtful paragraphs","backend"],["Memes at 2 a.m.","devops"],["Quick replies, always on time","fullstack"]]],
+ ["Dream first date?",[["Art exhibition and dessert","frontend"],["Cooking dinner together","backend"],["Road trip with no plan","devops"],["Escape room, then hotpot","fullstack"]]],
+ ["After an argument, you...",[["Write a sweet note","frontend"],["Need some time, then a calm talk","backend"],["Go for a walk together","devops"],["Talk it out right away","fullstack"]]]];
+let qi=0,score={};
+function renderQ(){const box=$('#qbox');
+  if(qi>=Q.length){const best=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0],[t,desc]=TYPES[best];const fits=DEVS.filter(d=>d.type===best),show=fits.length?fits:DEVS;
+   box.innerHTML=`<div class="prog"><i style="width:100%"></i></div><div class="res"><div class="qn">result.type</div><h3>${esc(t)}</h3><p>${esc(desc)}</p><p style="font-weight:600;margin-bottom:0">${fits.length?'Devs who match your type:':'Devs on DevTogether right now:'}</p><div class="minis">${show.map(d=>`<span class="mini"><img src="${esc(d.photo)}" alt="">${esc(d.name)}</span>`).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pk" href="#devs">Go swipe</a><button class="btn gh" id="qAgain">Retake quiz</button></div></div>`;
+   $('#qAgain').onclick=()=>{qi=0;score={};renderQ()};return}
+  const[q,opts]=Q[qi];box.innerHTML=`<div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><div class="qn">question ${qi+1} of ${Q.length}</div><div class="qt">${esc(q)}</div><div class="opts">${opts.map(([t,k])=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{score[b.dataset.k]=(score[b.dataset.k]||0)+1;qi++;renderQ()})}
+
+/* ---------- join ---------- */
+$('#joinForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),p=Object.fromEntries(f);if(+p.age<18){$('#joinOk').innerHTML='<div class="ok">You need to be 18 or older to join.</div>';return}
+  const all=store.get('signups',[]);all.push({...p,at:Date.now()});store.set('signups',all);e.target.reset();
+  $('#joinOk').innerHTML=`<div class="ok">Thanks, ${esc(p.name)}! Your profile is saved. ${p.kind==='dev'?"Time to write a bio better than your commit messages.":"We'll let you know when a dev reviews your pull request."}</div>`});
+
+build();renderMatches();renderQ();
+}
+</script>
+</body>
+</html>
